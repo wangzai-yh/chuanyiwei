@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#143832">
+<title>串一味 · 老街十七号摊</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  html { background: #143832; }
+  body {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background-color: #24433b;
+    background-image:
+      radial-gradient(ellipse at 50% 36%, transparent 8%, rgba(10,32,28,.46) 93%),
+      repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,240,209,.035) 3px 4px),
+      repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,240,209,.046) 3px 4px),
+      repeating-linear-gradient(90deg, transparent 0 37px, rgba(248,189,90,.10) 37px 39px, transparent 39px 43px, rgba(248,189,90,.08) 43px 44px, transparent 44px 84px),
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(223,81,57,.10) 39px 43px, transparent 43px 84px);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  #wrap {
+    position: relative;
+    width: min(100%, 50vh);
+    width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2));
+    aspect-ratio: 1 / 2;
+    background: #143832;
+  }
+  #game {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #boot {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: #fff0d1;
+    font-size: 14px;
+    letter-spacing: .1em;
+  }
+  #boot.gone { opacity: 0; }
+  @media (min-width: 720px) and (min-height: 660px) {
+    #wrap {
+      width: min(calc(50vh - 14px), 500px);
+      width: min(calc(50dvh - 14px), 500px);
+      box-shadow: 0 0 0 1px #183a32, 0 0 0 3px #c3ae82, 5px 7px 0 #112d27, 0 12px 32px rgba(9,25,22,.48);
+    }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="320" height="640" aria-label="串一味夜市游戏"></canvas>
+  <div id="boot">正在生火…</div>
+</div>
+<script>
